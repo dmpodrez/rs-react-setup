@@ -14,3 +14,14 @@
   reducer actions, dispatch, and component structure.
 - **TODO:** Implement the search interface,
   weather fetching, and saved locations.
+
+## 2026-12-09 — Search state architecture
+
+- **Did:** Planned the search interface.
+- **Options considered:** Local state in SearchBar
+  or lifted state in App.
+- **Decision & justification:** Chose to store search
+  state in App to support city suggestions while typing.
+- **Concepts explained:** Lifting state up, controlled
+  inputs, props, and callbacks.
+- **TODO:** Implement SearchBar and city autocomplete.
