@@ -6,10 +6,25 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+import { useState } from 'react';
+import SearchBar from './components/SearchBar';
+import type { Units } from './types/weather';
 export function App() {
+  const [city, setCity] = useState('');
+  const [units, setUnits] = useState<Units>('metric');
+  const handleSearch = () => {
+    console.log(city, units);
+  };
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
+      <SearchBar
+        city={city}
+        units={units}
+        onCityChange={setCity}
+        onUnitsChange={setUnits}
+        onSearch={handleSearch}
+      />
       <p>
         Open <code>TASK.md</code> for the requirements, then work through them with your AI
         assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}

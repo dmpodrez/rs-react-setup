@@ -25,3 +25,11 @@
 - **Concepts explained:** Lifting state up, controlled
   inputs, props, and callbacks.
 - **TODO:** Implement SearchBar and city autocomplete.
+
+### 2026-12-09 — Search interface
+
+- Defined Units, Status and SavedLocation types.
+- Implemented the SearchBar functional component.
+- Added controlled city input and temperature unit selection.
+- Managed search state in App using useState.
+- Connected SearchBar to App through typed props.
