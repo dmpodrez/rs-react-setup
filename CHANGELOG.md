@@ -66,3 +66,12 @@
 - Added individual temperature unit updates.
 - Implemented loading, success and error state transitions.
 - Used immutable state updates with map and filter.
+
+### 2026-12-11 — Saved locations integration
+
+- Connected saved locations reducer to the application.
+- Created useSavedLocations custom hook.
+- Implemented saving and removing locations.
+- Prevented duplicate saved locations.
+- Extracted search state and handlers into useWeatherSearch.
+- Reduced App component complexity.

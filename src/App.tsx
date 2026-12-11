@@ -6,58 +6,57 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-import { useState } from 'react';
+import { useSavedLocations } from './hooks/useSavedLocations';
 import SearchBar from './components/SearchBar';
-import type { City, Units } from './types/weather';
-import { useCitySearch } from './hooks/useCitySearch';
 import CitySuggestions from './components/CitySuggestions';
+import SavedLocations from './components/SavedLocations';
 import WeatherCard from './components/WeatherCard';
-import { useWeather } from './hooks/useWeather';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
 export function App() {
-  const [city, setCity] = useState('');
-  const [units, setUnits] = useState<Units>('metric');
-  const { suggestions, setSuggestions } = useCitySearch(city);
-  const [selectedCity, setSelectedCity] = useState<City | null>(null);
-  const { weather, setWeather, isLoading, error, setError, loadWeather } = useWeather();
-  const handleCityChange = (value: string) => {
-    setCity(value);
-    setSelectedCity(null);
-    setSuggestions([]);
-    setWeather(null);
-    setError(null);
-  };
-  const handleSearch = async () => {
-    const location = selectedCity ?? suggestions[0];
+  const search = useWeatherSearch();
+  const { savedLocations, addLocation, removeLocation } = useSavedLocations();
+  const handleSaveLocation = () => {
+    if (!search.selectedCity || !search.weather) return;
 
-    if (!location) {
-      setError('City not found');
-      return;
-    }
-    setSelectedCity(location);
-    await loadWeather(location);
+    addLocation({
+      id: String(search.selectedCity.id),
+      name: search.selectedCity.name,
+      latitude: search.selectedCity.latitude,
+      longitude: search.selectedCity.longitude,
+      units: search.units,
+      weather: search.weather,
+      status: 'success',
+    });
   };
+
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
       <SearchBar
-        city={city}
-        units={units}
-        onCityChange={handleCityChange}
-        onUnitsChange={setUnits}
-        onSearch={handleSearch}
+        city={search.city}
+        units={search.units}
+        onCityChange={search.handleCityChange}
+        onUnitsChange={search.setUnits}
+        onSearch={search.handleSearch}
       />
-      <CitySuggestions
-        suggestions={suggestions}
-        onSelect={(item) => {
-          setSelectedCity(item);
-          setSuggestions([]);
-        }}
-      />
-      {isLoading && <p>Loading weather...</p>}
+      <CitySuggestions suggestions={search.suggestions} onSelect={search.handleCitySelect} />
+      {search.isLoading && <p>Loading weather...</p>}
 
-      {error && <p role="alert">{error}</p>}
+      {search.error && <p role="alert">{search.error}</p>}
 
-      {weather && <WeatherCard city={selectedCity?.name ?? city} weather={weather} units={units} />}
+      {search.weather && (
+        <WeatherCard
+          city={search.selectedCity?.name ?? search.city}
+          weather={search.weather}
+          units={search.units}
+        />
+      )}
+      {search.weather && search.selectedCity && (
+        <button type="button" onClick={handleSaveLocation}>
+          Save location
+        </button>
+      )}
+      <SavedLocations locations={savedLocations} onRemove={removeLocation} />
     </main>
   );
 }
