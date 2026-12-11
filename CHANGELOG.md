@@ -57,3 +57,12 @@
 - Created CitySuggestions and WeatherCard components.
 - Separated presentation from data fetching logic.
 - Reduced App component complexity.
+
+### 2026-12-11 — Saved locations reducer
+
+- Implemented saved locations state management using a reducer.
+- Added location creation and removal actions.
+- Prevented duplicate saved locations.
+- Added individual temperature unit updates.
+- Implemented loading, success and error state transitions.
+- Used immutable state updates with map and filter.
