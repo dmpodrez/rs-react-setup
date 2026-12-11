@@ -24,3 +24,8 @@ export interface City {
   country?: string;
   admin1?: string;
 }
+export interface Weather {
+  tempC: number;
+  code: number;
+  fetchedAt: number;
+}

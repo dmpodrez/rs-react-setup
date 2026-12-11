@@ -33,3 +33,10 @@
 - Added controlled city input and temperature unit selection.
 - Managed search state in App using useState.
 - Connected SearchBar to App through typed props.
+
+### 2026-12-11 — Current weather API
+
+- Implemented weather fetching by geographic coordinates.
+- Added support for request cancellation.
+- Normalized weather response to the Weather interface.
+- Used Celsius as the internal temperature format.
