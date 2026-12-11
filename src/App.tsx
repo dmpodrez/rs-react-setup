@@ -8,12 +8,33 @@
  */
 import { useState } from 'react';
 import SearchBar from './components/SearchBar';
-import type { Units } from './types/weather';
+import type { City, Units } from './types/weather';
+import { useCitySearch } from './hooks/useCitySearch';
+import CitySuggestions from './components/CitySuggestions';
+import WeatherCard from './components/WeatherCard';
+import { useWeather } from './hooks/useWeather';
 export function App() {
   const [city, setCity] = useState('');
   const [units, setUnits] = useState<Units>('metric');
-  const handleSearch = () => {
-    console.log(city, units);
+  const { suggestions, setSuggestions } = useCitySearch(city);
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
+  const { weather, setWeather, isLoading, error, setError, loadWeather } = useWeather();
+  const handleCityChange = (value: string) => {
+    setCity(value);
+    setSelectedCity(null);
+    setSuggestions([]);
+    setWeather(null);
+    setError(null);
+  };
+  const handleSearch = async () => {
+    const location = selectedCity ?? suggestions[0];
+
+    if (!location) {
+      setError('City not found');
+      return;
+    }
+    setSelectedCity(location);
+    await loadWeather(location);
   };
   return (
     <main>
@@ -21,15 +42,22 @@ export function App() {
       <SearchBar
         city={city}
         units={units}
-        onCityChange={setCity}
+        onCityChange={handleCityChange}
         onUnitsChange={setUnits}
         onSearch={handleSearch}
       />
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <CitySuggestions
+        suggestions={suggestions}
+        onSelect={(item) => {
+          setSelectedCity(item);
+          setSuggestions([]);
+        }}
+      />
+      {isLoading && <p>Loading weather...</p>}
+
+      {error && <p role="alert">{error}</p>}
+
+      {weather && <WeatherCard city={selectedCity?.name ?? city} weather={weather} units={units} />}
     </main>
   );
 }

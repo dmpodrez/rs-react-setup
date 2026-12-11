@@ -40,3 +40,20 @@
 - Added support for request cancellation.
 - Normalized weather response to the Weather interface.
 - Used Celsius as the internal temperature format.
+
+### 2026-12-11 — Autocomplete and weather display
+
+- Implemented city autocomplete with a 300ms debounce.
+- Added cancellation of outdated autocomplete requests.
+- Connected city selection to current weather fetching.
+- Added loading and error states.
+- Implemented Celsius and Fahrenheit conversion.
+- Reset previous city selection when the search input changes.
+
+### 2026-12-11 — Search and weather refactoring
+
+- Extracted city autocomplete into useCitySearch.
+- Extracted weather fetching into useWeather.
+- Created CitySuggestions and WeatherCard components.
+- Separated presentation from data fetching logic.
+- Reduced App component complexity.
