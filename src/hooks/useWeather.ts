@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { City, Weather } from '../types/weather';
 import { fetchWeather } from '../services/weatherApi';
 
@@ -7,17 +7,32 @@ export function useWeather() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const controllerRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => controllerRef.current?.abort();
+  }, []);
+
+  const cancelWeather = () => {
+    controllerRef.current?.abort();
+    setIsLoading(false);
+  };
+
   const loadWeather = async (location: City) => {
+    controllerRef.current?.abort();
+    const controller = new AbortController();
+    controllerRef.current = controller;
     setIsLoading(true);
     setError(null);
     try {
-      const result = await fetchWeather(location.latitude, location.longitude);
-      setWeather(result);
+      const result = await fetchWeather(location.latitude, location.longitude, controller.signal);
+      if (!controller.signal.aborted) setWeather(result);
     } catch {
+      if (controller.signal.aborted) return;
       setWeather(null);
       setError('Failed to fetch weather');
     } finally {
-      setIsLoading(false);
+      if (!controller.signal.aborted) setIsLoading(false);
     }
   };
   return {
@@ -27,5 +42,6 @@ export function useWeather() {
     error,
     setError,
     loadWeather,
+    cancelWeather,
   };
 }

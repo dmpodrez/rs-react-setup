@@ -13,6 +13,7 @@ import CitySuggestions from './components/CitySuggestions';
 import SavedLocations from './components/SavedLocations';
 import WeatherCard from './components/WeatherCard';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
+import ErrorTrigger from './components/ErrorTrigger';
 function createSavedLocation(search: ReturnType<typeof useWeatherSearch>): SavedLocation | null {
   if (!search.selectedCity || !search.weather) return null;
 
@@ -69,6 +70,7 @@ export function App() {
         onRefresh={refreshLocation}
         onUnitsChange={changeUnits}
       />
+      <ErrorTrigger />
     </main>
   );
 }

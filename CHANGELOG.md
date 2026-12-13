@@ -85,3 +85,20 @@
 - Connected saved location controls to reducer actions.
 - Reused WeatherCard to display saved location weather.
 - Extracted location creation logic to keep App within the lint limit.
+
+### Weather request lifecycle
+
+- Added cancellation for outdated weather requests.
+- Added independent AbortController instances for saved locations.
+- Added cleanup when removing locations and unmounting.
+- Extracted refresh logic to keep the hook maintainable.
+
+### Automatic weather refresh
+
+- Added automatic weather refresh for saved locations on startup.
+- Reused existing request cancellation and cleanup logic.
+
+### Automatic weather refresh
+
+- Added automatic weather refresh for saved locations on startup.
+- Reused existing request cancellation and cleanup logic.

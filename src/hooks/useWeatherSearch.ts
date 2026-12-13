@@ -7,8 +7,10 @@ export function useWeatherSearch() {
   const [units, setUnits] = useState<Units>('metric');
   const { suggestions, setSuggestions } = useCitySearch(city);
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
-  const { weather, setWeather, isLoading, error, setError, loadWeather } = useWeather();
+  const { weather, setWeather, isLoading, error, setError, loadWeather, cancelWeather } =
+    useWeather();
   const handleCityChange = (value: string) => {
+    cancelWeather();
     setCity(value);
     setSelectedCity(null);
     setSuggestions([]);
@@ -26,6 +28,9 @@ export function useWeatherSearch() {
     await loadWeather(location);
   };
   const handleCitySelect = (item: City) => {
+    cancelWeather();
+    setWeather(null);
+    setError(null);
     setSelectedCity(item);
     setSuggestions([]);
   };
