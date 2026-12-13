@@ -6,7 +6,7 @@ interface CitySuggestionsProps {
 }
 export default function CitySuggestions({ suggestions, onSelect }: CitySuggestionsProps) {
   return (
-    <ul>
+    <ul className="city-suggestions">
       {suggestions.map((item) => (
         <li key={item.id}>
           <button type="button" onClick={() => onSelect(item)}>

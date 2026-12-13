@@ -16,6 +16,7 @@ export default function SearchBar({
 }: SearchBarProps) {
   return (
     <form
+      className="search-bar"
       onSubmit={(event) => {
         event.preventDefault();
         onSearch();

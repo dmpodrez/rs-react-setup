@@ -14,11 +14,11 @@ export default function SavedLocations({
   onUnitsChange,
 }: SavedLocationsProps) {
   return (
-    <section>
+    <section className="saved-locations">
       <h2>Saved locations</h2>
-      <ul>
+      <ul className="saved-grid">
         {locations.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="saved-card">
             {item.name}
             {item.weather && (
               <WeatherCard city={item.name} weather={item.weather} units={item.units} />
