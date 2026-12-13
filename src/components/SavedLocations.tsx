@@ -1,10 +1,18 @@
-import type { SavedLocation } from '../types/weather';
+import WeatherCard from './WeatherCard';
+import type { SavedLocation, Units } from '../types/weather';
 
 interface SavedLocationsProps {
   locations: SavedLocation[];
   onRemove: (id: string) => void;
+  onRefresh: (location: SavedLocation) => Promise<void>;
+  onUnitsChange: (id: string, units: Units) => void;
 }
-export default function SavedLocations({ locations, onRemove }: SavedLocationsProps) {
+export default function SavedLocations({
+  locations,
+  onRemove,
+  onRefresh,
+  onUnitsChange,
+}: SavedLocationsProps) {
   return (
     <section>
       <h2>Saved locations</h2>
@@ -12,6 +20,25 @@ export default function SavedLocations({ locations, onRemove }: SavedLocationsPr
         {locations.map((item) => (
           <li key={item.id}>
             {item.name}
+            {item.weather && (
+              <WeatherCard city={item.name} weather={item.weather} units={item.units} />
+            )}
+            {item.error && <p role="alert">{item.error}</p>}
+            <button
+              type="button"
+              disabled={item.status === 'loading'}
+              onClick={() => void onRefresh(item)}
+            >
+              {item.status === 'loading' ? 'Loading...' : 'Refresh'}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onUnitsChange(item.id, item.units === 'metric' ? 'imperial' : 'metric')
+              }
+            >
+              {item.units === 'metric' ? '°C' : '°F'}
+            </button>
             <button type="button" onClick={() => onRemove(item.id)}>
               Remove
             </button>

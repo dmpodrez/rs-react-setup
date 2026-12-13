@@ -75,3 +75,13 @@
 - Prevented duplicate saved locations.
 - Extracted search state and handlers into useWeatherSearch.
 - Reduced App component complexity.
+
+### Saved locations persistence and weather updates
+
+- Added localStorage persistence for saved locations.
+- Used lazy reducer initialization to restore saved locations.
+- Implemented independent temperature units for saved locations.
+- Added weather refresh with loading, success, and error states.
+- Connected saved location controls to reducer actions.
+- Reused WeatherCard to display saved location weather.
+- Extracted location creation logic to keep App within the lint limit.
