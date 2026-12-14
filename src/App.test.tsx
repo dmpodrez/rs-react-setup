@@ -29,7 +29,7 @@ const weather = {
 describe('App', () => {
   it('renders the starting heading', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /weather dashboard/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /weatherly/iu })).toBeInTheDocument();
   });
   it('searches for a city and displays weather', async () => {
     vi.mocked(searchCity).mockResolvedValue([city]);

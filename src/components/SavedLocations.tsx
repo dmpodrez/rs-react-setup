@@ -19,7 +19,7 @@ export default function SavedLocations({
       <ul className="saved-grid">
         {locations.map((item) => (
           <li key={item.id} className="saved-card">
-            {item.name}
+            {!item.weather && <h3>{item.name}</h3>}
             {item.weather && (
               <WeatherCard city={item.name} weather={item.weather} units={item.units} />
             )}

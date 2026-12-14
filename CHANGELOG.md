@@ -112,3 +112,12 @@
 - Passed all 16 tests.
 - Coverage: statements 80.45%, branches 62.5%, functions 83.92%, lines 82.2%.
 - Production build and coaching harness verification passed.
+
+### Weatherly UI improvements
+
+- Added Weatherly branding and responsive layout.
+- Improved current weather and saved location cards.
+- Added weather condition icons and descriptions.
+- Added last updated time.
+- Added parameterized weather condition tests.
+- Achieved 82.56% statement and 83.42% line coverage.

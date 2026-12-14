@@ -1,3 +1,4 @@
+import AppHeader from './components/AppHeader';
 import type { SavedLocation } from './types/weather';
 /**
  * Placeholder starting point.
@@ -39,7 +40,7 @@ export function App() {
 
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
+      <AppHeader />
       <SearchBar
         city={search.city}
         units={search.units}
