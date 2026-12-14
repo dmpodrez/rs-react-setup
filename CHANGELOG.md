@@ -102,3 +102,13 @@
 
 - Added automatic weather refresh for saved locations on startup.
 - Reused existing request cancellation and cleanup logic.
+
+### Testing and validation
+
+- Added reducer tests for all saved location actions.
+- Added mocked API tests for successful and failed requests.
+- Added integration tests for city search, saving and removing locations, and switching temperature units.
+- Fixed lint warnings in test files.
+- Passed all 16 tests.
+- Coverage: statements 80.45%, branches 62.5%, functions 83.92%, lines 82.2%.
+- Production build and coaching harness verification passed.
