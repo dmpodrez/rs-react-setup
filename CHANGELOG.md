@@ -21,3 +21,8 @@
 ## 2026-12-17 — Harness restoration
 
 - Restored the original AI-COACH-RULES block in src/main.tsx after accidental removal during router integration.
+
+## 2026-12-20 — API client
+
+- Decision: Use the native Fetch API.
+- Rationale: No additional dependencies are needed for GET requests, pagination and request cancellation.
