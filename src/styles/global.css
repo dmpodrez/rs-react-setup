@@ -1,0 +1,20 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background-color: #121212;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+a {
+  color: #a3e635;
+}

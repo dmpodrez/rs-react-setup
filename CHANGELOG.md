@@ -6,3 +6,18 @@
 - Rationale: Simple route configuration, nested routes
   with Outlet, and familiar React hooks without
   additional data-loading abstractions.
+
+## 2026-12-17 — URL schema
+
+- Decision: Use the root route for the character catalog.
+- Pagination: /?page=1
+- Search: /?page=1&search=rick
+- Details: /character/:id?page=1
+- About: /about
+- Rationale: The catalog is the main feature of the
+  application. Query parameters preserve pagination
+  and search, while nested routes support character details.
+
+## 2026-12-17 — Harness restoration
+
+- Restored the original AI-COACH-RULES block in src/main.tsx after accidental removal during router integration.
