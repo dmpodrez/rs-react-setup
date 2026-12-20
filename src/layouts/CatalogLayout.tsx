@@ -2,18 +2,22 @@ import { Outlet, useSearchParams } from 'react-router';
 import { useCharacters } from '../hooks/useCharacters';
 import { CharacterCard } from '../components/CharacterCard';
 import { Pagination } from '../components/Pagination';
+function parsePage(value: string | null): number {
+  const page = Number(value ?? '1');
+  return Number.isSafeInteger(page) && page > 0 ? page : 1;
+}
+
 export function CatalogLayout() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const rawPage = Number(searchParams.get('page') ?? '1');
-  const page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1;
+  const page = parsePage(searchParams.get('page'));
 
   const search = searchParams.get('search') ?? '';
 
   const { characters, totalPages, isLoading, error } = useCharacters(page, search);
   return (
-    <>
-      <section>
+    <div className="catalog-layout">
+      <section className="catalog">
         <h2>Character Catalog</h2>
         <input
           type="search"
@@ -28,16 +32,17 @@ export function CatalogLayout() {
         />
         {isLoading && <p>Loading...</p>}
         {error && <p>{error}</p>}
-        {!isLoading &&
-          !error &&
-          characters.map((character) => (
-            <CharacterCard
-              key={character.id}
-              character={character}
-              query={searchParams.toString()}
-            />
-          ))}
-
+        <div className="character-grid">
+          {!isLoading &&
+            !error &&
+            characters.map((character) => (
+              <CharacterCard
+                key={character.id}
+                character={character}
+                query={searchParams.toString()}
+              />
+            ))}
+        </div>
         {!isLoading && !error && characters.length === 0 && <p>No characters found.</p>}
         <Pagination
           page={page}
@@ -46,9 +51,9 @@ export function CatalogLayout() {
           onPageChange={(nextPage) => setSearchParams({ page: String(nextPage), search })}
         />
       </section>
-      <aside>
+      <aside className="details-panel">
         <Outlet />
       </aside>
-    </>
+    </div>
   );
 }

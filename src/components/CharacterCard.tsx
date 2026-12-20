@@ -8,12 +8,12 @@ interface CharacterCardProps {
 
 export function CharacterCard({ character, query }: CharacterCardProps) {
   return (
-    <article>
+    <article className="character-card">
       <img src={character.image} alt={character.name} width={150} />
       <h3>
         <Link to={`/character/${character.id}?${query}`}>{character.name}</Link>
       </h3>
-      <p>
+      <p className="character-status" data-status={character.status}>
         {character.status} — {character.species}
       </p>
     </article>

@@ -42,3 +42,8 @@
 
 - Decision: Extract character details fetching into a custom hook.
 - Rationale: Separate API requests from UI rendering and reuse the existing request cancellation pattern.
+
+## 2026-12-20 — Catalog UI design
+
+- Decision: Use a dark dashboard with CSS Grid and green accents.
+- Rationale: Keep the catalog readable and responsive without adding external UI dependencies.
