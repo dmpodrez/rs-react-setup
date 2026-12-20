@@ -32,3 +32,8 @@
 - Decision: Use useState and useEffect in useCharacters.
 - Rationale: Simple state management for loading, errors and paginated API results.
 - Use AbortController to cancel outdated requests.
+
+## 2026-12-20 — Catalog URL state
+
+- Decision: Use useSearchParams for search and pagination.
+- Rationale: Preserve catalog state in the URL and support browser navigation and page reloads.
