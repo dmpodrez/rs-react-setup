@@ -26,3 +26,9 @@
 
 - Decision: Use the native Fetch API.
 - Rationale: No additional dependencies are needed for GET requests, pagination and request cancellation.
+
+## 2026-12-20 — Character fetching hook
+
+- Decision: Use useState and useEffect in useCharacters.
+- Rationale: Simple state management for loading, errors and paginated API results.
+- Use AbortController to cancel outdated requests.
