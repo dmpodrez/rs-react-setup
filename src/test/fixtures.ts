@@ -16,3 +16,10 @@ export const mockCharacter: Character = {
     url: '',
   },
 };
+
+export const mockMorty: Character = {
+  ...mockCharacter,
+  id: 2,
+  name: 'Morty Smith',
+  image: 'https://example.com/morty.jpeg',
+};
