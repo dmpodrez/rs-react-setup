@@ -1,4 +1,4 @@
-import { Outlet, useSearchParams } from 'react-router';
+import { Navigate, Outlet, useLocation, useSearchParams } from 'react-router';
 import { useCharacters } from '../hooks/useCharacters';
 import { CharacterCard } from '../components/CharacterCard';
 import { Pagination } from '../components/Pagination';
@@ -8,6 +8,20 @@ function parsePage(value: string | null): number {
 }
 
 export function CatalogLayout() {
+  const { pathname, search, hash } = useLocation();
+  const params = new URLSearchParams(search);
+  const page = String(parsePage(params.get('page')));
+
+  if (params.get('page') !== page) {
+    params.set('page', page);
+
+    return <Navigate to={{ pathname, search: `?${params.toString()}`, hash }} replace />;
+  }
+
+  return <CatalogContent />;
+}
+
+function CatalogContent() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const page = parsePage(searchParams.get('page'));

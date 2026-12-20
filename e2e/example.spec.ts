@@ -47,6 +47,7 @@ test.beforeEach(async ({ page }) => {
 // paginate the list, open and close a detail view, search, and hit a 404.
 test('app loads and shows the starting heading', async ({ page }) => {
   await page.goto('/');
+  await expect(page).toHaveURL(/\?page=1$/u);
   await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
 });
 

@@ -62,3 +62,21 @@ Reason: Verify complete user journeys against the production
 build, including real network requests and routing.
 
 Trade-off: Tests depend on external API availability.
+
+## 2026-12-20 — Playwright E2E strategy revision
+
+- Decision: Replace live API requests with Playwright network mocks.
+- Rationale: Live API requests caused intermittent test failures.
+- Use deterministic fixtures to verify user-visible behavior.
+- Keep inline test scenarios because the current suite is small.
+- Cover search, pagination, opening and closing character details,
+  initial application loading, and unknown routes.
+- Trade-off: E2E tests do not verify external API availability.
+
+## 2026-12-20 — URL normalization
+
+- Decision: Use declarative Navigate to normalize pagination URLs.
+- Rationale: Ensure the page parameter is always present before
+  rendering the catalog.
+- Preserve the current pathname and existing query parameters.
+- Use replace to avoid redundant browser history entries.
