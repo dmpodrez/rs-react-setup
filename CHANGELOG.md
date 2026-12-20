@@ -80,3 +80,12 @@ Trade-off: Tests depend on external API availability.
   rendering the catalog.
 - Preserve the current pathname and existing query parameters.
 - Use replace to avoid redundant browser history entries.
+
+## 2026-12-20 — Deployment
+
+- Decision: Deploy to a separate Vercel project.
+- Rationale: Keep the routing application independent
+  from the previous Weather Dashboard project.
+- Configure SPA fallback for nested routes.
+- Use manual production deployments via Vercel CLI.
+- Live URL: https://rick-morty-dmpodrez.vercel.app/
