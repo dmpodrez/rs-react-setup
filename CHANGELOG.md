@@ -37,3 +37,8 @@
 
 - Decision: Use useSearchParams for search and pagination.
 - Rationale: Preserve catalog state in the URL and support browser navigation and page reloads.
+
+## 2026-12-20 — Character details
+
+- Decision: Extract character details fetching into a custom hook.
+- Rationale: Separate API requests from UI rendering and reuse the existing request cancellation pattern.
