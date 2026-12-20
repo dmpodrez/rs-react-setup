@@ -53,3 +53,12 @@
 - Decision: Prefer integration tests with Vitest and React Testing Library, complemented by Playwright E2E tests.
 - Rationale: Verify real user interactions, routing, URL state and API integration while avoiding unnecessary implementation-specific tests.
 - API responses will be mocked to keep tests deterministic.
+
+## 2026-12-20 — Playwright E2E strategy
+
+Decision: Use the real Rick and Morty API for end-to-end tests.
+
+Reason: Verify complete user journeys against the production
+build, including real network requests and routing.
+
+Trade-off: Tests depend on external API availability.
