@@ -47,3 +47,9 @@
 
 - Decision: Use a dark dashboard with CSS Grid and green accents.
 - Rationale: Keep the catalog readable and responsive without adding external UI dependencies.
+
+## 2026-12-20 — Testing strategy
+
+- Decision: Prefer integration tests with Vitest and React Testing Library, complemented by Playwright E2E tests.
+- Rationale: Verify real user interactions, routing, URL state and API integration while avoiding unnecessary implementation-specific tests.
+- API responses will be mocked to keep tests deterministic.
