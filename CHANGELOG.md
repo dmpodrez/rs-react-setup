@@ -52,3 +52,11 @@
 
 - Decision: Use a two-column cart layout with an order summary.
 - Rationale: Separate product management from the total price and provide a responsive single-column layout on mobile devices.
+
+## 2026-12-27 — E2E testing strategy
+
+- Decision: Use inline Playwright tests without Page Object Model.
+- Rationale: The application has a small number of routes and user journeys, so additional abstractions are unnecessary at this stage.
+- Scope: Adding products, changing quantities, removing products, cart persistence across navigation and reload, and theme switching.
+- Use the local JSON catalog for deterministic tests.
+- Run tests against the production build.
