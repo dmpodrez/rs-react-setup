@@ -18,23 +18,23 @@ function getProductCard(name: string) {
 
 function getCartLink() {
   return within(screen.getByRole('banner')).getByRole('link', {
-    name: /^cart/i,
+    name: /^cart/iu,
   });
 }
 
-describe('Mini-shop', () => {
-  beforeEach(() => {
-    window.history.replaceState({}, '', '/');
-    useShopStore.getState().clearCart();
-    localStorage.setItem('nova-theme', 'light');
-  });
+beforeEach(() => {
+  window.history.replaceState({}, '', '/');
+  useShopStore.getState().clearCart();
+  localStorage.setItem('nova-theme', 'light');
+});
 
-  afterEach(() => {
-    cleanup();
-    useShopStore.getState().clearCart();
-    localStorage.clear();
-  });
+afterEach(() => {
+  cleanup();
+  useShopStore.getState().clearCart();
+  localStorage.clear();
+});
 
+describe('Catalog and cart summary', () => {
   it('renders the product catalog', () => {
     render(<App />);
 
@@ -58,7 +58,9 @@ describe('Mini-shop', () => {
     expect(within(getCartLink()).getByText('1')).toBeInTheDocument();
     expect(within(getCartLink()).getByText('$79.99')).toBeInTheDocument();
   });
+});
 
+describe('Cart quantity', () => {
   it('opens the cart and changes product quantity', async () => {
     const user = userEvent.setup();
 
@@ -90,7 +92,9 @@ describe('Mini-shop', () => {
 
     expect(within(getCartLink()).getByText('$79.99')).toBeInTheDocument();
   });
+});
 
+describe('Cart removal', () => {
   it('removes products from the cart', async () => {
     const user = userEvent.setup();
 
@@ -129,7 +133,9 @@ describe('Mini-shop', () => {
 
     expect(screen.getByText('Your cart is empty')).toBeInTheDocument();
   });
+});
 
+describe('Navigation and filters', () => {
   it('preserves the cart across navigation', async () => {
     const user = userEvent.setup();
 
@@ -154,7 +160,7 @@ describe('Mini-shop', () => {
 
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /^audio$/i }));
+    await user.click(screen.getByRole('button', { name: /^audio$/iu }));
 
     expect(screen.getByRole('heading', { name: 'Studio Pro' })).toBeInTheDocument();
 
@@ -164,7 +170,9 @@ describe('Mini-shop', () => {
 
     expect(screen.getAllByRole('article')).toHaveLength(9);
   });
+});
 
+describe('Theme switching', () => {
   it('switches the theme and product images', async () => {
     const user = userEvent.setup();
 

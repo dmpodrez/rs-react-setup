@@ -25,20 +25,20 @@ function renderTheme() {
   );
 }
 
-describe('ThemeProvider', () => {
-  beforeEach(() => {
-    localStorage.clear();
+beforeEach(() => {
+  localStorage.clear();
 
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
-  });
+  vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
+});
 
-  afterEach(() => {
-    cleanup();
-    localStorage.clear();
-    delete document.documentElement.dataset.theme;
-    vi.unstubAllGlobals();
-  });
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
+  vi.unstubAllGlobals();
+});
 
+describe('System preferences and switching', () => {
   it('uses light mode when the system prefers light', () => {
     renderTheme();
 
@@ -68,7 +68,9 @@ describe('ThemeProvider', () => {
 
     expect(screen.getByText('Current theme: light')).toBeInTheDocument();
   });
+});
 
+describe('Persistence and provider usage', () => {
   it('persists the selected theme', async () => {
     const user = userEvent.setup();
 

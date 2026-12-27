@@ -68,3 +68,11 @@
 - Context re-renders its consumers when the provided value changes.
 - Cart updates occur frequently, so Zustand selective subscriptions help avoid unnecessary re-renders.
 - The initial theme follows system preferences, while manual changes persist in localStorage.
+
+## 2026-12-27 — Component refactoring
+
+- **Did:** Planned the refactoring of oversized page components.
+- **Options considered:** Separate component files or smaller components within page files.
+- **Decision & justification:** I chose to keep smaller components within their respective page files because I find this structure more convenient to work with.
+- **Concepts explained:** Component decomposition, readability, and separation of responsibilities.
+- **TODO:** Refactor catalog and cart pages and resolve lint warnings.

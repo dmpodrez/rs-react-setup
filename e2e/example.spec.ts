@@ -16,7 +16,7 @@ test('displays the catalog and adds products to the cart', async ({ page }) => {
   await product.getByRole('button', { name: 'Add to cart' }).click();
 
   const cart = page.getByRole('banner').getByRole('link', {
-    name: /^cart/i,
+    name: /^cart/iu,
   });
 
   await expect(cart.getByText('1', { exact: true })).toBeVisible();
@@ -35,7 +35,7 @@ test('changes quantity and removes a product', async ({ page }) => {
     .click();
 
   const cart = page.getByRole('banner').getByRole('link', {
-    name: /^cart/i,
+    name: /^cart/iu,
   });
 
   await cart.click();
@@ -67,7 +67,7 @@ test('preserves the cart across navigation', async ({ page }) => {
     .click();
 
   const cart = page.getByRole('banner').getByRole('link', {
-    name: /^cart/i,
+    name: /^cart/iu,
   });
 
   await cart.click();
@@ -94,7 +94,7 @@ test('persists cart data after page reload', async ({ page }) => {
   await page
     .getByRole('banner')
     .getByRole('link', {
-      name: /^cart/i,
+      name: /^cart/iu,
     })
     .click();
 
@@ -103,7 +103,7 @@ test('persists cart data after page reload', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Studio Pro' })).toBeVisible();
 
   const cart = page.getByRole('banner').getByRole('link', {
-    name: /^cart/i,
+    name: /^cart/iu,
   });
 
   await expect(cart.getByText('$79.99', { exact: true })).toBeVisible();

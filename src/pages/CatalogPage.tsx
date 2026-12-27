@@ -2,6 +2,28 @@ import { useState } from 'react';
 import { useShopStore } from '../store/useShopStore';
 import { ProductCard } from '../components/ProductCard';
 
+function Hero() {
+  return (
+    <div className="hero">
+      <div className="hero-content">
+        <span className="hero-label">THE NEW COLLECTION</span>
+
+        <h1>
+          Technology.
+          <br />
+          Refined.
+        </h1>
+
+        <p>Exceptional tech for your everyday life.</p>
+
+        <a className="hero-button" href="#products">
+          Explore collection
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function CatalogPage() {
   const products = useShopStore((state) => state.products);
   const [category, setCategory] = useState<string | null>(null);
@@ -14,23 +36,7 @@ export function CatalogPage() {
 
   return (
     <section className="catalog">
-      <div className="hero">
-        <div className="hero-content">
-          <span className="hero-label">THE NEW COLLECTION</span>
-
-          <h1>
-            Technology.
-            <br />
-            Refined.
-          </h1>
-
-          <p>Exceptional tech for your everyday life.</p>
-
-          <a className="hero-button" href="#products">
-            Explore collection
-          </a>
-        </div>
-      </div>
+      <Hero />
 
       <div className="catalog-heading" id="products">
         <h2>Discover our products</h2>

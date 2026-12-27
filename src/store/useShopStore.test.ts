@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { useShopStore, selectTotalQuantity, selectTotalPrice } from './useShopStore';
 
-describe('Shop store', () => {
-  beforeEach(() => {
-    useShopStore.getState().clearCart();
-  });
+beforeEach(() => {
+  useShopStore.getState().clearCart();
+});
 
-  afterEach(() => {
-    useShopStore.getState().clearCart();
-    localStorage.removeItem('mini-shop-cart');
-  });
+afterEach(() => {
+  useShopStore.getState().clearCart();
+  localStorage.removeItem('mini-shop-cart');
+});
 
+describe('Initial state and adding items', () => {
   it('starts with an empty cart', () => {
     expect(useShopStore.getState().cart).toEqual([]);
   });
@@ -37,7 +37,9 @@ describe('Shop store', () => {
 
     expect(useShopStore.getState().cart).toEqual([]);
   });
+});
 
+describe('Removal and quantity', () => {
   it('removes a product', () => {
     useShopStore.getState().addItem(1);
     useShopStore.getState().removeItem(1);
@@ -65,7 +67,9 @@ describe('Shop store', () => {
 
     expect(useShopStore.getState().cart).toEqual([{ productId: 1, quantity: 1 }]);
   });
+});
 
+describe('Totals and clearing', () => {
   it('calculates total quantity', () => {
     useShopStore.getState().addItem(1);
     useShopStore.getState().addItem(1);
@@ -91,7 +95,9 @@ describe('Shop store', () => {
     expect(selectTotalQuantity(useShopStore.getState())).toBe(0);
     expect(selectTotalPrice(useShopStore.getState())).toBe(0);
   });
+});
 
+describe('Immutability and persistence', () => {
   it('does not mutate previous cart state', () => {
     useShopStore.getState().addItem(1);
 
