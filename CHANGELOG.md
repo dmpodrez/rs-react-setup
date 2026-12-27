@@ -60,3 +60,11 @@
 - Scope: Adding products, changing quantities, removing products, cart persistence across navigation and reload, and theme switching.
 - Use the local JSON catalog for deterministic tests.
 - Run tests against the production build.
+
+## 2026-12-27 — Context vs Store
+
+- Decision: Use React Context for theme management and Zustand for cart state.
+- Rationale: Theme changes infrequently and affects the entire application.
+- Context re-renders its consumers when the provided value changes.
+- Cart updates occur frequently, so Zustand selective subscriptions help avoid unnecessary re-renders.
+- The initial theme follows system preferences, while manual changes persist in localStorage.
