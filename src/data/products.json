@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "title": "Wireless Headphones",
+    "price": 79.99,
+    "description": "Wireless headphones with comfortable ear cushions.",
+    "category": "Electronics",
+    "image": "/products/headphones.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Smart Watch",
+    "price": 129.99,
+    "description": "Smart watch with activity tracking.",
+    "category": "Electronics",
+    "image": "/products/smartwatch.jpg"
+  }
+]

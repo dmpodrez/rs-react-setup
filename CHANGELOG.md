@@ -15,3 +15,11 @@
 - **Decision & justification:** I chose a single store because the application is a mini-shop with a small product catalog. Cart items contain only product IDs and quantities to avoid duplicating product data. Totals are derived from the current cart state to prevent inconsistencies.
 - **Concepts explained:** Selective subscriptions, normalized state, derived values, and data consistency.
 - **TODO:** Define TypeScript types and implement store actions.
+
+## 2026-12-27 — Product data source
+
+- **Did:** Selected the product data source.
+- **Options considered:** FakeStore API and local JSON.
+- **Decision & justification:** Local JSON for a simple and deterministic product catalog without external API dependencies.
+- **Concepts explained:** Static data, external dependencies, and deterministic testing.
+- **TODO:** Implement the Zustand store and cart actions.
