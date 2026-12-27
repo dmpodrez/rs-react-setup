@@ -39,3 +39,16 @@
 - **Decision & justification:** React Router because of previous experience in Task 2 and its straightforward navigation setup.
 - **Concepts explained:** Client-side routing, nested routes, shared layouts, and global state across navigation.
 - **TODO:** Implement catalog and cart pages with a shared layout.
+
+## 2026-12-27 — Visual design
+
+- **Did:** Selected the NOVA premium electronics store concept.
+- **Options considered:** Minimalist premium design and traditional marketplace design.
+- **Decision & justification:** Minimalist design to emphasize products and provide a clear shopping experience.
+- **Concepts explained:** CSS variables, responsive grids, visual hierarchy, and reusable design tokens.
+- **TODO:** Style the catalog, navigation, cart, and theme variants.
+
+## 2026-12-27 — Cart layout
+
+- Decision: Use a two-column cart layout with an order summary.
+- Rationale: Separate product management from the total price and provide a responsive single-column layout on mobile devices.
