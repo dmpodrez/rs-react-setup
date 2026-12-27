@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Studio Pro",
+    "price": 79.99,
+    "description": "Immersive sound. Exceptional comfort.",
+    "category": "Audio",
+    "image": "/products/headphones.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Nova Watch",
+    "price": 129.99,
+    "description": "Your health and lifestyle, connected.",
+    "category": "Wearables",
+    "image": "/products/smartwatch.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Air Buds Pro",
+    "price": 49.99,
+    "description": "Pure sound without distractions.",
+    "category": "Audio",
+    "image": "/products/earbuds.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Flow Keyboard",
+    "price": 89.99,
+    "description": "Precision typing. Minimal design.",
+    "category": "Accessories",
+    "image": "/products/keyboard.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Precision Mouse",
+    "price": 59.99,
+    "description": "Effortless control for every workflow.",
+    "category": "Accessories",
+    "image": "/products/mouse.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Sound Mini",
+    "price": 69.99,
+    "description": "Compact size. Remarkable sound.",
+    "category": "Audio",
+    "image": "/products/speaker.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Power Bank",
+    "price": 39.99,
+    "description": "Reliable power wherever you go.",
+    "category": "Accessories",
+    "image": "/products/powerbank.jpg"
+  },
+  {
+    "id": 8,
+    "title": "MagSafe Dock",
+    "price": 45.99,
+    "description": "Wireless charging, beautifully simple.",
+    "category": "Accessories",
+    "image": "/products/charger.jpg"
+  },
+  {
+    "id": 9,
+    "title": "NovaBook Air",
+    "price": 999.99,
+    "description": "Lightweight design. Powerful performance.",
+    "category": "Computers",
+    "image": "/products/laptop.jpg"
+  }
+]
