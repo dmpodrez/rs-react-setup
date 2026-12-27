@@ -23,3 +23,11 @@
 - **Decision & justification:** Local JSON for a simple and deterministic product catalog without external API dependencies.
 - **Concepts explained:** Static data, external dependencies, and deterministic testing.
 - **TODO:** Implement the Zustand store and cart actions.
+
+## 2026-12-27 — Cart persistence
+
+- **Did:** Configured cart persistence.
+- **Options considered:** Zustand persist middleware and manual localStorage synchronization.
+- **Decision & justification:** Zustand persist middleware to reduce boilerplate and automatically restore cart state.
+- **Concepts explained:** Persistence, rehydration, partialize, and selective state storage.
+- **TODO:** Implement navigation and the shop interface.
