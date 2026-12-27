@@ -31,3 +31,11 @@
 - **Decision & justification:** Zustand persist middleware to reduce boilerplate and automatically restore cart state.
 - **Concepts explained:** Persistence, rehydration, partialize, and selective state storage.
 - **TODO:** Implement navigation and the shop interface.
+
+## 2026-12-27 — Shop navigation
+
+- **Did:** Selected the navigation solution.
+- **Options considered:** React Router, TanStack Router, and React state-based navigation.
+- **Decision & justification:** React Router because of previous experience in Task 2 and its straightforward navigation setup.
+- **Concepts explained:** Client-side routing, nested routes, shared layouts, and global state across navigation.
+- **TODO:** Implement catalog and cart pages with a shared layout.
